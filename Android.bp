@@ -1,0 +1,56 @@
+// CapivaConnect: the computer's side of CapivaConnect, the phone to PC link of the phone app
+// br.com.capivapp.connect (KDE Connect protocol v8 and its kdeconnect.elo.* extensions). Pairing,
+// battery, signal, media, notifications with reply, calls, photos, files, links and clipboard; the
+// status bar's phone panel (SystemUI, desktop/phonehub) shows them through PhoneHubService.
+// GPL-3.0-or-later: the protocol and link code is ported from the phone app (same author).
+package {
+    default_applicable_licenses: ["packages_apps_CapivaConnect_license"],
+}
+
+license {
+    name: "packages_apps_CapivaConnect_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-GPL-3.0-or-later"],
+    license_text: ["LICENSE"],
+}
+
+android_app {
+    name: "CapivaConnect",
+    srcs: ["src/**/*.kt"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    platform_apis: true,
+    certificate: "platform",
+    system_ext_specific: true,
+    static_libs: [
+        "androidx.core_core",
+        "androidx.activity_activity",
+        "androidx.activity_activity-compose",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.foundation_foundation-layout",
+        "androidx.compose.material3_material3",
+        "androidx.compose.material_material-icons-core",
+        "androidx.compose.material_material-icons-extended",
+        "kotlinx_coroutines_android",
+        // The phone app's QR code, drawn here.
+        "zxing-core",
+    ],
+    optimize: {
+        optimize: true,
+        shrink_resources: true,
+    },
+    required: [
+        "default-permissions-capivaconnect.xml",
+    ],
+}
+
+// Notifications and local network access are allowed from the first start.
+prebuilt_etc {
+    name: "default-permissions-capivaconnect.xml",
+    src: "etc/default-permissions-capivaconnect.xml",
+    sub_dir: "default-permissions",
+    system_ext_specific: true,
+}

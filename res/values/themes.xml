@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CapivaConnect" parent="@android:style/Theme.Material.Light.NoActionBar" />
+
+    <!-- Activities that only pass something along: no window of their own. -->
+    <style name="Theme.CapivaConnect.Transparent" parent="@android:style/Theme.Translucent.NoTitleBar">
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <color name="icon_background">#FF4B2E83</color>
+    <color name="icon_foreground">#FFFFFFFF</color>
+</resources>

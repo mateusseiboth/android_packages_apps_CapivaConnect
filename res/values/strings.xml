@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name" translatable="false">CapivaConnect</string>
+    <string name="share_target_label">Send to phone</string>
+    <string name="service_running">Ready for your phone</string>
+
+    <string name="channel_service">Connection</string>
+    <string name="channel_pairing">Pairing</string>
+    <string name="channel_phone">Phone notifications</string>
+    <string name="channel_calls">Calls</string>
+    <string name="channel_transfers">Files and links</string>
+    <string name="channel_find">Find this computer</string>
+
+    <!-- Settings screen -->
+    <string name="settings_main_switch">Use CapivaConnect</string>
+    <string name="settings_off_hint">Turn it on to use your phone from this computer.</string>
+    <string name="settings_this_computer">This computer</string>
+    <string name="settings_visible_as">Visible as <xliff:g id="name" example="Notebook">%1$s</xliff:g></string>
+    <string name="settings_search_again">Search again</string>
+    <string name="settings_paired">Paired phones</string>
+    <string name="settings_nearby">Available on this network</string>
+    <string name="settings_add_by_address">Add by address</string>
+    <string name="settings_address_hint">Phone IP address</string>
+    <string name="status_connected">Connected</string>
+    <string name="status_out_of_reach">Not connected</string>
+    <string name="status_available">Ready to pair</string>
+    <string name="install_title">Get the phone app</string>
+    <string name="install_text">Install CapivaConnect on your phone and open it on the same network.</string>
+    <string name="install_qr_description">QR code to install CapivaConnect on your phone</string>
+
+    <!-- Pairing -->
+    <string name="pair_check_code">Check that your phone shows the same code:</string>
+    <string name="pair_request_title"><xliff:g id="name" example="Pixel">%1$s</xliff:g> wants to pair</string>
+    <string name="pair_request_code">Code <xliff:g id="code" example="1A2B3C4D">%1$s</xliff:g>. Accept if your phone shows the same.</string>
+    <string name="pair_request_text">Accept to connect it to this computer.</string>
+    <string name="pair_rejected"><xliff:g id="name" example="Pixel">%1$s</xliff:g> declined the pairing.</string>
+    <string name="pair_unpaired_by_peer"><xliff:g id="name" example="Pixel">%1$s</xliff:g> is no longer paired.</string>
+    <string name="pair_clock_skew">Pairing with <xliff:g id="name" example="Pixel">%1$s</xliff:g> failed. Check the date and time on both devices.</string>
+    <string name="pair_unreachable"><xliff:g id="name" example="Pixel">%1$s</xliff:g> is not reachable. Try again.</string>
+    <string name="pair_timeout">Pairing with <xliff:g id="name" example="Pixel">%1$s</xliff:g> timed out. Try again.</string>
+
+    <string name="action_pair">Pair</string>
+    <string name="action_unpair">Unpair</string>
+    <string name="action_accept">Accept</string>
+    <string name="action_decline">Decline</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_add">Add</string>
+    <string name="action_reply">Reply</string>
+
+    <!-- What comes from the phone -->
+    <string name="battery_low_title">Low battery on <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <string name="battery_low_text"><xliff:g id="percent" example="15">%1$d</xliff:g>%% left. Plug in the charger.</string>
+    <string name="phone_notification_subtext"><xliff:g id="app" example="Messages">%1$s</xliff:g> on <xliff:g id="name" example="Pixel">%2$s</xliff:g></string>
+    <string name="call_ringing">Call from <xliff:g id="caller" example="Ana">%1$s</xliff:g></string>
+    <string name="call_talking">In a call with <xliff:g id="caller" example="Ana">%1$s</xliff:g></string>
+    <string name="call_missed">Missed call from <xliff:g id="caller" example="Ana">%1$s</xliff:g></string>
+    <string name="call_unknown">Unknown number</string>
+    <string name="call_answer">Answer</string>
+    <string name="call_reject">Decline</string>
+    <string name="call_mute">Silence</string>
+    <string name="call_hang_up">Hang up</string>
+    <string name="gallery_saved"><xliff:g id="file" example="IMG_1.jpg">%1$s</xliff:g> saved in Downloads</string>
+    <string name="gallery_failed">Could not get the photo from <xliff:g id="name" example="Pixel">%1$s</xliff:g>. Try again.</string>
+    <string name="share_file_received"><xliff:g id="file" example="report.pdf">%1$s</xliff:g> received from <xliff:g id="name" example="Pixel">%2$s</xliff:g></string>
+    <string name="share_file_failed">A file from <xliff:g id="name" example="Pixel">%1$s</xliff:g> did not arrive. Send it again.</string>
+    <string name="share_url_received">Link from <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <string name="share_text_received">Text from <xliff:g id="name" example="Pixel">%1$s</xliff:g> copied</string>
+    <string name="share_send_failed">Some files did not reach <xliff:g id="name" example="Pixel">%1$s</xliff:g>. Send them again.</string>
+    <plurals name="share_sent">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> file sent to <xliff:g id="name" example="Pixel">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> files sent to <xliff:g id="name" example="Pixel">%2$s</xliff:g></item>
+    </plurals>
+    <string name="share_no_phone">No phone connected. Open CapivaConnect on your phone.</string>
+    <string name="share_sending">Sending to <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <string name="find_ringing_title"><xliff:g id="name" example="Pixel">%1$s</xliff:g> is looking for this computer</string>
+    <string name="find_ringing_text">Tap to stop the sound.</string>
+    <string name="find_stop">Stop</string>
+    <string name="handoff_title">Continue from <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <string name="ping_received">Ping</string>
+</resources>

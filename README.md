@@ -1,0 +1,73 @@
+# CapivaConnect for LineageOS for PCs
+
+The computer's side of **CapivaConnect**, the link between your phone and your PC, in the spirit of
+ChromeOS's Phone Hub. It talks to the CapivaConnect phone app (`br.com.capivapp.connect`, on the Play
+Store) over the **KDE Connect protocol v8** and the phone app's `kdeconnect.elo.*` extensions, so it
+also pairs with KDE Connect, GSConnect and Valent devices for the base features.
+
+Off by default: nothing listens on the network until it is switched on in
+**Settings > Connected devices > CapivaConnect**.
+
+## What it does
+
+| Feature | How |
+| --- | --- |
+| Phone panel | A phone chip in the status bar's status pill (battery when connected). Its panel shows the phone's name, battery ring and signal, a call with answer, decline and silence, what plays (cover, play/pause, next, previous, seek), the latest photos (open in the viewer, save), the notifications with inline reply and their actions, and ring phone, send files, send copied text and open the last link. Before a phone is paired it shows a QR code of the phone app's store page. |
+| Notifications | The phone's notifications also post here, with reply, actions and dismissal synced both ways. |
+| Calls | Ringing, in a call and missed calls as notifications, with answer, decline, silence and hang up. |
+| Files and links | Files from the phone land in `Downloads/CapivaConnect`; a link sent to this PC opens in the browser; text goes to the clipboard. "Send to phone" in every app's share menu. |
+| Clipboard | Text copied here goes to the phone at once; text, images and files copied on the phone land on this PC's clipboard. |
+| Photos | The phone's 10 newest photos with thumbnails; the full file on demand. |
+| Find | Ring the phone from the panel; the phone can ring this PC. |
+| Battery | The phone's battery here (with a low battery warning); a laptop's battery on the phone. |
+
+## Pairing
+
+1. Switch CapivaConnect on in Settings. Scan the QR code with the phone and install the app.
+2. Open the app on the phone, on the same network. Discovery is UDP 1716 broadcast plus mDNS
+   (`_kdeconnect._udp`), both ways; "Add by address" announces this PC to a phone's IP (VPNs).
+3. Pair from either side. Both show the same 8 character code; accept when they match. From then
+   on only the paired certificate is accepted (TLS 1.2, pinned self-signed EC P-256 certificates).
+
+## Architecture
+
+```
+src/org/lineageos/capivaconnect/
+  protocol/   packets (org.json), identity, pairing state machine and code, packet types
+  core/       this PC's identity, certificate (built by SelfSignedCertificate), trust store,
+              main switch (Settings.Secure capiva_connect_enabled), notifications, Downloads
+  link/       UDP/TCP discovery and handshake, TLS, device links, payloads, mDNS
+  device/     known devices, pairing, pairing notifications
+  plugin/     one Plugin per function (Strategy: packet type -> handler)
+  hub/        PhoneHub (one state for the panel), PhoneHubService and its contract
+  service/    ConnectService (foreground, connectedDevice) and the boot receiver
+  ui/         Settings screen (Compose), QR code (zxing), send and share activities
+```
+
+- **ConnectService** runs while the switch is on and stops itself, closing every port, when it goes off.
+- **The panel** lives in SystemUI (frameworks/base, `desktop/phonehub`). SystemUI binds
+  `PhoneHubService` in the person's user (only while the switch is on) with the signature permission
+  `org.lineageos.capivaconnect.permission.PHONE_HUB`, and they talk by **Messenger**: one-way
+  messages with Bundles, the same pattern as PcWayland's tray. `hub/PhoneHubContract.kt` is the
+  contract; SystemUI has a copy (`PhoneHubContract.kt`): change both together. The state goes in
+  `MSG_STATE`; the cover and the photo thumbnails, small JPEGs, go in `MSG_ART` and `MSG_PHOTOS`,
+  only when they change. The panel's clicks come back as `MSG_COMMAND`.
+- Platform signed, in system_ext (not privileged): the signature permissions it needs (secure
+  settings, clipboard in the background, starting activities from the background) come from the
+  platform certificate. `etc/default-permissions-capivaconnect.xml` grants notifications and local
+  network access at first boot; the settings screen asks for them otherwise.
+
+## Checking
+
+No Android build here: `tools/typecheck.sh` compiles the sources with the tree's Kotlin compiler
+against the jars of a previous build.
+
+## Credits
+
+- The protocol and link code is ported from the CapivaConnect phone app (formerly Elo), by
+  Mateus Seiboth (me), GPL-3.0-or-later.
+- [KDE Connect](https://kdeconnect.kde.org/) designed the protocol this app speaks.
+- Built on [LineageOS](https://lineageos.org/) and the [Android Open Source Project](https://source.android.com/);
+  QR codes by [ZXing](https://github.com/zxing/zxing).
+
+License: GPL-3.0-or-later (`LICENSE`).
