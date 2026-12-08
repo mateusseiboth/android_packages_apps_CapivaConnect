@@ -13,9 +13,12 @@ import org.lineageos.capivaconnect.plugin.findmyphone.FindMyPhonePlugin
 import org.lineageos.capivaconnect.plugin.gallery.GalleryPlugin
 import org.lineageos.capivaconnect.plugin.handoff.HandoffPlugin
 import org.lineageos.capivaconnect.plugin.media.MediaPlugin
+import org.lineageos.capivaconnect.plugin.media.MediaSourcePlugin
+import org.lineageos.capivaconnect.plugin.notifications.NotificationSourcePlugin
 import org.lineageos.capivaconnect.plugin.notifications.NotificationsPlugin
 import org.lineageos.capivaconnect.plugin.ping.PingPlugin
 import org.lineageos.capivaconnect.plugin.share.SharePlugin
+import org.lineageos.capivaconnect.plugin.sms.SmsPlugin
 import org.lineageos.capivaconnect.plugin.telephony.TelephonyPlugin
 import org.lineageos.capivaconnect.protocol.Packet
 
@@ -26,7 +29,10 @@ object PluginFactory {
             BatteryPlugin(context),
             ConnectivityPlugin(),
             MediaPlugin(),
+            MediaSourcePlugin(context),
             NotificationsPlugin(context),
+            NotificationSourcePlugin(context),
+            SmsPlugin(),
             TelephonyPlugin(context),
             GalleryPlugin(context),
             SharePlugin(context),

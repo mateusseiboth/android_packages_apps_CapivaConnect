@@ -27,6 +27,7 @@ import org.lineageos.capivaconnect.plugin.media.MediaPlugin
 import org.lineageos.capivaconnect.plugin.notifications.NotificationsPlugin
 import org.lineageos.capivaconnect.plugin.telephony.TelephonyPlugin
 import org.lineageos.capivaconnect.service.ConnectService
+import org.lineageos.capivaconnect.ui.MessagesActivity
 import org.lineageos.capivaconnect.ui.SendFilesActivity
 import org.lineageos.capivaconnect.ui.SettingsActivity
 
@@ -73,6 +74,7 @@ class PhoneHubService : Service() {
             C.CMD_SEND_FILES to { id, _ -> startActivity(SendFilesActivity.intent(this, id)) },
             C.CMD_SEND_CLIPBOARD to { _, _ -> Connect.plugins.get<ClipboardPlugin>().readAndSend(isForced = true) },
             C.CMD_OPEN_LINK to { _, _ -> openLastLink() },
+            C.CMD_OPEN_MESSAGES to { id, args -> startActivity(MessagesActivity.intent(this, id, args.getLong(C.KEY_THREAD, -1L))) },
             C.CMD_CALL_ACTION to { id, args -> Connect.plugins.get<TelephonyPlugin>().sendAction(id, args.getString(C.KEY_ACTION).orEmpty()) },
         )
 

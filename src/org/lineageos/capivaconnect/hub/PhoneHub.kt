@@ -19,6 +19,8 @@ import org.lineageos.capivaconnect.plugin.connectivity.ConnectivityPlugin
 import org.lineageos.capivaconnect.plugin.gallery.GalleryPlugin
 import org.lineageos.capivaconnect.plugin.media.MediaPlugin
 import org.lineageos.capivaconnect.plugin.notifications.NotificationsPlugin
+import org.lineageos.capivaconnect.plugin.sms.SmsPlugin
+import org.lineageos.capivaconnect.plugin.sms.SmsThread
 import org.lineageos.capivaconnect.plugin.telephony.TelephonyPlugin
 
 /** The last link each phone sent or suggested, for the panel's "Open last link". */
@@ -43,6 +45,7 @@ data class HubState(
     val notifications: List<PhoneNotification> = emptyList(),
     val call: PhoneCall? = null,
     val link: LinkInfo? = null,
+    val conversations: List<PhoneConversation> = emptyList(),
 )
 
 /** Joins the registry and the plugins' states into one [HubState] for SystemUI. */
@@ -53,6 +56,7 @@ class PhoneHub(private val registry: DeviceRegistry, plugins: PluginHost) {
     private val photos = plugins.get<GalleryPlugin>().photos
     private val notifications = plugins.get<NotificationsPlugin>().notifications
     private val calls = plugins.get<TelephonyPlugin>().calls
+    private val sms = plugins.get<SmsPlugin>().threads
     private val isEnabled = MutableStateFlow(false)
 
     private val _state = MutableStateFlow(HubState())
@@ -73,6 +77,7 @@ class PhoneHub(private val registry: DeviceRegistry, plugins: PluginHost) {
                 photos.state,
                 notifications.state,
                 calls.state,
+                sms.state,
                 RecentLinks.links.state,
             )
         job = scope.launch { merge(*sources.map { flow -> flow.map {} }.toTypedArray()).collect { _state.value = snapshot() } }
@@ -98,7 +103,19 @@ class PhoneHub(private val registry: DeviceRegistry, plugins: PluginHost) {
             notifications = notifications[id].orEmpty(),
             call = calls[id],
             link = RecentLinks.links[id],
+            conversations = conversationsOf(sms[id].orEmpty()),
         )
+    }
+
+    /** The newest conversations first, for the panel's Messages. */
+    private fun conversationsOf(threads: Map<Long, SmsThread>): List<PhoneConversation> =
+        threads.values
+            .sortedByDescending { it.latest.date }
+            .take(MAX_CONVERSATIONS)
+            .map { PhoneConversation(it.threadId, it.addresses.joinToString(", "), it.latest.body, it.latest.date, !it.latest.isRead && !it.latest.isSent) }
+
+    private companion object {
+        const val MAX_CONVERSATIONS = 3
     }
 
     /** The paired device in reach, a phone before anything else; then any paired one. */

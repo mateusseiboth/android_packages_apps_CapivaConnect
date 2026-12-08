@@ -77,4 +77,26 @@
     <string name="find_stop">Stop</string>
     <string name="handoff_title">Continue from <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
     <string name="ping_received">Ping</string>
+
+    <string name="channel_media">Phone media</string>
+    <string name="media_previous">Previous</string>
+    <string name="media_play_pause">Play or pause</string>
+    <string name="media_next">Next</string>
+    <string name="notification_listener_label">CapivaConnect: notifications to the phone</string>
+
+    <string name="messages_title">Messages</string>
+    <string name="messages_new">New</string>
+    <string name="messages_empty">No conversations yet.</string>
+    <string name="messages_pick">Pick a conversation.</string>
+    <string name="messages_no_phone">No phone connected. Open CapivaConnect on your phone.</string>
+    <string name="messages_to">To (phone number)</string>
+    <string name="messages_write">Write a message</string>
+    <string name="messages_send">Send</string>
+    <string name="settings_open_messages">Open messages</string>
+
+    <string name="settings_pc_notifications">Notifications of this computer</string>
+    <string name="settings_pc_notifications_switch">Show them on the phone</string>
+    <string name="settings_pc_notifications_hint">Turn on "PC notifications" in the phone app too.</string>
+    <string name="settings_choose_apps">Choose apps</string>
+    <string name="settings_hide_apps">Hide apps</string>
 </resources>

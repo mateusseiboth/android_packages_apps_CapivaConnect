@@ -64,6 +64,9 @@ data class PhoneCall(val event: String, val contactName: String?, val phoneNumbe
 /** One of the phone's latest photos, with a small JPEG thumbnail once it came. */
 data class PhonePhoto(val id: String, val filename: String, val mime: String, val takenAt: Long, val thumbnail: ByteArray?)
 
+/** A conversation of the phone's messages: [title] is the other side's numbers. */
+data class PhoneConversation(val threadId: Long, val title: String, val snippet: String, val date: Long, val isUnread: Boolean)
+
 /** The last link the phone sent or suggested. */
 data class LinkInfo(val url: String, val title: String)
 

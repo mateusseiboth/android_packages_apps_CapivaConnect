@@ -6,12 +6,16 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.os.Handler
+import android.net.Uri
 import android.os.Looper
+import android.provider.OpenableColumns
 import androidx.core.content.FileProvider
 import java.io.File
 import kotlinx.coroutines.launch
 import org.lineageos.capivaconnect.Connect
 import org.lineageos.capivaconnect.R
+import org.lineageos.capivaconnect.link.OutgoingPayload
+import org.lineageos.capivaconnect.plugin.devicesAccepting
 import org.lineageos.capivaconnect.device.Device
 import org.lineageos.capivaconnect.link.IncomingPayload
 import org.lineageos.capivaconnect.plugin.PacketHandler
@@ -27,7 +31,7 @@ import org.lineageos.capivaconnect.protocol.PacketTypes
  */
 class ClipboardPlugin(private val context: Context) : Plugin() {
     override val key = "clipboard"
-    override val outgoingTypes = setOf(PacketTypes.CLIPBOARD, PacketTypes.CLIPBOARD_CONNECT)
+    override val outgoingTypes = setOf(PacketTypes.CLIPBOARD, PacketTypes.CLIPBOARD_CONNECT, PacketTypes.ELO_CLIPBOARD_FILE)
     override val handlers =
         mapOf(
             PacketTypes.CLIPBOARD to PacketHandler { _, packet, _ -> onRemoteText(packet.string("content")) },
@@ -54,7 +58,7 @@ class ClipboardPlugin(private val context: Context) : Plugin() {
     }
 
     override fun onConnected(device: Device) {
-        val content = lastContent ?: return
+        val content = lastContent?.takeUnless { it.startsWith(FILE_MARK) } ?: return
         device.send(
             Packet.create(PacketTypes.CLIPBOARD_CONNECT) {
                 put("content", content)
@@ -63,9 +67,14 @@ class ClipboardPlugin(private val context: Context) : Plugin() {
         )
     }
 
-    /** Sends the clipboard's text to the phone; [isForced] sends it even when the phone has it. */
+    /**
+     * Sends the clipboard to the phone: a file or an image as a file (`elo.clipboard.file`), else the
+     * text. [isForced] sends it even when the phone has it.
+     */
     fun readAndSend(isForced: Boolean): Boolean {
         val item = runCatching { clipboard.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0) }.getOrNull() ?: return false
+        val uri = item.uri
+        if (uri != null) return sendUri(uri, isForced)
         val text = runCatching { item.coerceToText(context)?.toString() }.getOrNull()?.takeIf { it.isNotEmpty() } ?: return false
         if (!isForced && text == lastContent) return false
         lastContent = text
@@ -73,6 +82,43 @@ class ClipboardPlugin(private val context: Context) : Plugin() {
         sendToAll(Packet.create(PacketTypes.CLIPBOARD) { put("content", text) })
         return true
     }
+
+    /** What came from the phone (our own clipboard files) does not go back. Up to 50 MB, like the phone app. */
+    private fun sendUri(uri: Uri, isForced: Boolean): Boolean {
+        if (uri.authority == "${context.packageName}.clipboard") return false
+        val file = describe(uri) ?: return false
+        if (file.size !in 0..MAX_FILE_BYTES) return false
+        val mark = "$FILE_MARK${file.name}:${file.size}"
+        if (!isForced && mark == lastContent) return false
+        lastContent = mark
+        lastTimestamp = System.currentTimeMillis()
+        val targets = devicesAccepting(PacketTypes.ELO_CLIPBOARD_FILE)
+        targets.forEach { device -> sendFile(device, uri, file) }
+        return targets.isNotEmpty()
+    }
+
+    private fun sendFile(device: Device, uri: Uri, file: ClipFile) {
+        val packet =
+            Packet.create(PacketTypes.ELO_CLIPBOARD_FILE) {
+                put("filename", file.name)
+                put("mime", file.mime)
+            }
+        val payload = OutgoingPayload(file.size) { context.contentResolver.openInputStream(uri) ?: error("the copied file is gone") }
+        device.sendWithPayload(packet, payload)
+    }
+
+    private fun describe(uri: Uri): ClipFile? =
+        runCatching {
+                val resolver = context.contentResolver
+                resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE), null, null, null)?.use { cursor ->
+                    if (!cursor.moveToFirst()) return@use null
+                    val sizeIndex = cursor.getColumnIndex(OpenableColumns.SIZE)
+                    val name = cursor.getString(cursor.getColumnIndexOrThrow(OpenableColumns.DISPLAY_NAME)) ?: return@use null
+                    val size = if (sizeIndex >= 0 && !cursor.isNull(sizeIndex)) cursor.getLong(sizeIndex) else -1L
+                    ClipFile(name, resolver.getType(uri) ?: "application/octet-stream", size)
+                }
+            }
+            .getOrNull()
 
     private fun onRemoteText(content: String?) {
         if (content.isNullOrEmpty() || content == lastContent) return
@@ -104,7 +150,11 @@ class ClipboardPlugin(private val context: Context) : Plugin() {
         }
     }
 
+    private class ClipFile(val name: String, val mime: String, val size: Long)
+
     private companion object {
         const val CLIP_FOLDER = "clipboard"
+        const val FILE_MARK = "\u0000file:"
+        const val MAX_FILE_BYTES = 50L * 1024 * 1024
     }
 }

@@ -66,6 +66,10 @@ object PhoneHubContract {
     const val KEY_CALLER = "caller"
     const val KEY_LINK_URL = "linkUrl"
     const val KEY_LINK_TITLE = "linkTitle"
+    /** ArrayList of Bundles, newest first: [KEY_THREAD], KEY_TITLE (the numbers), KEY_TEXT, KEY_TIME, [KEY_UNREAD]. */
+    const val KEY_CONVERSATIONS = "conversations"
+    const val KEY_THREAD = "thread"
+    const val KEY_UNREAD = "unread"
 
     // MSG_ART: the cover of what plays, a small JPEG, absent when there is none.
     const val KEY_ART = "art"
@@ -99,6 +103,8 @@ object PhoneHubContract {
     const val CMD_SEND_CLIPBOARD = "sendClipboard"
     const val CMD_OPEN_LINK = "openLink"
     const val CMD_OPEN_SETTINGS = "openSettings"
+    /** Opens the messages window, on the conversation [KEY_THREAD] when given. */
+    const val CMD_OPEN_MESSAGES = "openMessages"
     /** KEY_ACTION: mute, answer, reject or hangup. */
     const val CMD_CALL_ACTION = "callAction"
 }

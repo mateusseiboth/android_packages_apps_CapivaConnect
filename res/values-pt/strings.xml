@@ -73,4 +73,26 @@
     <string name="find_stop">Parar</string>
     <string name="handoff_title">Continuar do <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
     <string name="ping_received">Ping</string>
+
+    <string name="channel_media">Mídia do celular</string>
+    <string name="media_previous">Anterior</string>
+    <string name="media_play_pause">Reproduzir ou pausar</string>
+    <string name="media_next">Próxima</string>
+    <string name="notification_listener_label">CapivaConnect: notificações para o celular</string>
+
+    <string name="messages_title">Mensagens</string>
+    <string name="messages_new">Nova</string>
+    <string name="messages_empty">Nenhuma conversa ainda.</string>
+    <string name="messages_pick">Escolha uma conversa.</string>
+    <string name="messages_no_phone">Nenhum celular conectado. Abra o CapivaConnect no celular.</string>
+    <string name="messages_to">Para (número)</string>
+    <string name="messages_write">Escreva uma mensagem</string>
+    <string name="messages_send">Enviar</string>
+    <string name="settings_open_messages">Abrir mensagens</string>
+
+    <string name="settings_pc_notifications">Notificações deste computador</string>
+    <string name="settings_pc_notifications_switch">Mostrar no celular</string>
+    <string name="settings_pc_notifications_hint">Ligue também "Notificações do PC" no app do celular.</string>
+    <string name="settings_choose_apps">Escolher apps</string>
+    <string name="settings_hide_apps">Ocultar apps</string>
 </resources>

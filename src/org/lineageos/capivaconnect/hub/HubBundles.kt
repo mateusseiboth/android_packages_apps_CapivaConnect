@@ -26,6 +26,16 @@ object HubBundles {
                 putString(C.KEY_LINK_URL, it.url)
                 putString(C.KEY_LINK_TITLE, it.title)
             }
+            putParcelableArrayList(C.KEY_CONVERSATIONS, ArrayList(state.conversations.map(::conversation)))
+        }
+
+    private fun conversation(conversation: PhoneConversation): Bundle =
+        Bundle().apply {
+            putLong(C.KEY_THREAD, conversation.threadId)
+            putString(C.KEY_TITLE, conversation.title)
+            putString(C.KEY_TEXT, conversation.snippet)
+            putLong(C.KEY_TIME, conversation.date)
+            putBoolean(C.KEY_UNREAD, conversation.isUnread)
         }
 
     fun art(art: ByteArray?): Bundle = Bundle().apply { art?.let { putByteArray(C.KEY_ART, it) } }

@@ -62,6 +62,7 @@ import org.lineageos.capivaconnect.R
 import org.lineageos.capivaconnect.core.ConnectSettings
 import org.lineageos.capivaconnect.device.DeviceSnapshot
 import org.lineageos.capivaconnect.device.PairingUi
+import org.lineageos.capivaconnect.notifications.PcNotificationListener
 import org.lineageos.capivaconnect.service.ConnectService
 
 /**
@@ -121,6 +122,8 @@ private fun SettingsScreen(onEnabled: () -> Unit) {
             if (devices.none { it.isPaired }) InstallPhoneApp()
             DeviceSection(R.string.settings_paired, devices.filter { it.isPaired })
             DeviceSection(R.string.settings_nearby, devices.filter { !it.isPaired })
+            if (devices.any { it.isPaired }) OpenMessages()
+            PcNotificationsSection()
             AddByAddress()
         }
     }
@@ -286,4 +289,72 @@ private fun DeviceIcon(icon: ImageVector) {
     ) {
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer)
     }
+}
+
+@Composable
+private fun OpenMessages() {
+    val context = LocalContext.current
+    OutlinedButton(
+        onClick = {
+            val phone = Connect.hub.state.value.deviceId ?: return@OutlinedButton
+            context.startActivity(MessagesActivity.intent(context, phone, MessagesActivity.NO_THREAD))
+        }
+    ) {
+        Text(stringResource(R.string.settings_open_messages))
+    }
+}
+
+/** This computer's notifications on the phone: on or off, and app by app. */
+@Composable
+private fun PcNotificationsSection() {
+    val context = LocalContext.current
+    val filter = Connect.notificationFilter
+    val isForwarding by filter.isForwarding.collectAsState()
+    val blocked by filter.blocked.collectAsState()
+    var isListOpen by remember { mutableStateOf(false) }
+    val apps = remember(isListOpen) { if (isListOpen) findLauncherApps(context) else emptyList() }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.settings_pc_notifications), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+        Card(shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(stringResource(R.string.settings_pc_notifications_switch), style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.settings_pc_notifications_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(
+                        checked = isForwarding,
+                        onCheckedChange = { isOn ->
+                            filter.setForwarding(isOn)
+                            PcNotificationListener.setAccess(context, isOn)
+                        },
+                    )
+                }
+                if (isForwarding) {
+                    TextButton(onClick = { isListOpen = !isListOpen }) {
+                        Text(stringResource(if (isListOpen) R.string.settings_hide_apps else R.string.settings_choose_apps))
+                    }
+                }
+                if (isForwarding && isListOpen) {
+                    apps.forEach { (packageName, label) ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(label, modifier = Modifier.weight(1f))
+                            Switch(checked = packageName !in blocked, onCheckedChange = { filter.setAppAllowed(packageName, it) })
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** The apps with a launcher icon, by name: the ones whose notifications a person knows. */
+private fun findLauncherApps(context: android.content.Context): List<Pair<String, String>> {
+    val pm = context.packageManager
+    val launcher = android.content.Intent(android.content.Intent.ACTION_MAIN).addCategory(android.content.Intent.CATEGORY_LAUNCHER)
+    return pm.queryIntentActivities(launcher, 0)
+        .map { it.activityInfo.packageName to it.loadLabel(pm).toString() }
+        .filter { (packageName, _) -> packageName != context.packageName }
+        .distinctBy { it.first }
+        .sortedBy { it.second.lowercase() }
 }

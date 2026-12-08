@@ -25,6 +25,11 @@
     <!-- The link comes back after a restart, from the background. -->
     <uses-permission android:name="android.permission.START_FOREGROUND_SERVICES_FROM_BACKGROUND" />
 
+    <!-- The phone controls what plays here: this computer's media sessions. -->
+    <uses-permission android:name="android.permission.MEDIA_CONTENT_CONTROL" />
+    <!-- This computer's notifications on the phone: the listener grants itself its access. -->
+    <uses-permission android:name="android.permission.MANAGE_NOTIFICATION_LISTENERS" />
+
     <!-- SystemUI's phone panel binds PhoneHubService with it. -->
     <permission
         android:name="org.lineageos.capivaconnect.permission.PHONE_HUB"
@@ -49,6 +54,14 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+
+        <!-- The phone's messages, from the phone panel and the settings. -->
+        <activity
+            android:name=".ui.MessagesActivity"
+            android:exported="false"
+            android:label="@string/messages_title"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".ui.SendFilesActivity"
@@ -87,6 +100,17 @@
             android:exported="true"
             android:permission="org.lineageos.capivaconnect.permission.PHONE_HUB" />
 
+        <!-- This computer's notifications for the phone (only while CapivaConnect is on). -->
+        <service
+            android:name=".notifications.PcNotificationListener"
+            android:exported="true"
+            android:label="@string/notification_listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
         <receiver
             android:name=".service.BootReceiver"
             android:exported="false">
@@ -99,6 +123,7 @@
         <receiver android:name=".plugin.notifications.NotificationActionReceiver" android:exported="false" />
         <receiver android:name=".plugin.telephony.CallActionReceiver" android:exported="false" />
         <receiver android:name=".plugin.findmyphone.StopRingingReceiver" android:exported="false" />
+        <receiver android:name=".media.PhoneMediaReceiver" android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
