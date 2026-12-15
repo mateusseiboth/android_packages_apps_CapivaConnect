@@ -5,8 +5,8 @@ ChromeOS's Phone Hub. It talks to the CapivaConnect phone app (`br.com.capivapp.
 Store) over the **KDE Connect protocol v8** and the phone app's `kdeconnect.elo.*` extensions, so it
 also pairs with KDE Connect, GSConnect and Valent devices for the base features.
 
-Off by default: nothing listens on the network until it is switched on in
-**Settings > Connected devices > CapivaConnect**.
+On by default for the person's user (the login screen's user never runs it). It can be switched
+off in **Settings > Connected devices > CapivaConnect**, and then nothing listens on the network.
 
 ## What it does
 
