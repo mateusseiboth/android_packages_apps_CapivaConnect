@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="share_target_label">发送到手机</string>
+    <string name="service_running">已准备好连接手机</string>
+
+    <string name="channel_service">连接状态</string>
+    <string name="channel_pairing">配对</string>
+    <string name="channel_phone">手机通知</string>
+    <string name="channel_calls">来电</string>
+    <string name="channel_transfers">文件与链接</string>
+    <string name="channel_find">查找此电脑</string>
+
+    <!-- Settings screen -->
+    <string name="settings_main_switch">使用 CapivaConnect</string>
+    <string name="settings_off_hint">开启后即可在此电脑上使用你的手机功能。</string>
+    <string name="settings_this_computer">此电脑</string>
+    <string name="settings_visible_as">对外显示名称：<xliff:g id="name" example="Notebook">%1$s</xliff:g></string>
+    <string name="settings_search_again">重新搜索</string>
+    <string name="settings_paired">已配对的手机</string>
+    <string name="settings_nearby">此网络上可用的设备</string>
+    <string name="settings_add_by_address">按地址添加</string>
+    <string name="settings_address_hint">手机 IP 地址</string>
+    <string name="status_connected">已连接</string>
+    <string name="status_out_of_reach">未连接</string>
+    <string name="status_available">可配对</string>
+    <string name="install_title">获取手机应用</string>
+    <string name="install_text">在手机上安装 CapivaConnect 并在同一网络下打开。</string>
+    <string name="install_qr_description">用于在手机上安装 CapivaConnect 的二维码</string>
+
+    <!-- Pairing -->
+    <string name="pair_check_code">请确认手机上显示相同的验证码：</string>
+    <string name="pair_request_title"><xliff:g id="name" example="Pixel">%1$s</xliff:g> 请求配对</string>
+    <string name="pair_request_code">验证码 <xliff:g id="code" example="1A2B3C4D">%1$s</xliff:g>。如果手机上显示一致，请接受。</string>
+    <string name="pair_request_text">接受后将其连接到此电脑。</string>
+    <string name="pair_rejected"><xliff:g id="name" example="Pixel">%1$s</xliff:g> 拒绝了配对请求。</string>
+    <string name="pair_unpaired_by_peer"><xliff:g id="name" example="Pixel">%1$s</xliff:g> 已取消配对。</string>
+    <string name="pair_clock_skew">与 <xliff:g id="name" example="Pixel">%1$s</xliff:g> 配对失败，请检查两台设备的日期和时间。</string>
+    <string name="pair_unreachable">无法连接到 <xliff:g id="name" example="Pixel">%1$s</xliff:g>，请重试。</string>
+    <string name="pair_timeout">与 <xliff:g id="name" example="Pixel">%1$s</xliff:g> 配对超时，请重试。</string>
+
+    <string name="action_pair">配对</string>
+    <string name="action_unpair">取消配对</string>
+    <string name="action_accept">接受</string>
+    <string name="action_decline">拒绝</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_add">添加</string>
+    <string name="action_reply">回复</string>
+
+    <!-- What comes from the phone -->
+    <string name="battery_low_title"><xliff:g id="name" example="Pixel">%1$s</xliff:g> 电量低</string>
+    <string name="battery_low_text">剩余 <xliff:g id="percent" example="15">%1$d</xliff:g>%%，请连接充电器。</string>
+    <string name="phone_notification_subtext"><xliff:g id="name" example="Pixel">%2$s</xliff:g> 上的 <xliff:g id="app" example="Messages">%1$s</xliff:g></string>
+    <string name="call_ringing"><xliff:g id="caller" example="Ana">%1$s</xliff:g> 来电</string>
+    <string name="call_talking">正在与 <xliff:g id="caller" example="Ana">%1$s</xliff:g> 通话</string>
+    <string name="call_missed">来自 <xliff:g id="caller" example="Ana">%1$s</xliff:g> 的未接来电</string>
+    <string name="call_unknown">未知号码</string>
+    <string name="call_answer">接听</string>
+    <string name="call_reject">挂断</string>
+    <string name="call_mute">静音</string>
+    <string name="call_hang_up">挂断</string>
+    <string name="gallery_saved"><xliff:g id="file" example="IMG_1.jpg">%1$s</xliff:g> 已保存到“下载”</string>
+    <string name="gallery_failed">无法从 <xliff:g id="name" example="Pixel">%1$s</xliff:g> 获取照片，请重试。</string>
+    <string name="share_file_received">已从 <xliff:g id="name" example="Pixel">%2$s</xliff:g> 收到 <xliff:g id="file" example="report.pdf">%1$s</xliff:g></string>
+    <string name="share_file_failed">来自 <xliff:g id="name" example="Pixel">%1$s</xliff:g> 的文件未能送达，请重新发送。</string>
+    <string name="share_url_received">来自 <xliff:g id="name" example="Pixel">%1$s</xliff:g> 的链接</string>
+    <string name="share_text_received">已复制来自 <xliff:g id="name" example="Pixel">%1$s</xliff:g> 的文本</string>
+    <string name="share_send_failed">部分文件未能发送到 <xliff:g id="name" example="Pixel">%1$s</xliff:g>，请重新发送。</string>
+    <plurals name="share_sent">
+        <item quantity="other">已向 <xliff:g id="name" example="Pixel">%2$s</xliff:g> 发送 <xliff:g id="count" example="3">%1$d</xliff:g> 个文件</item>
+    </plurals>
+    <string name="share_no_phone">未连接手机，请在手机上打开 CapivaConnect。</string>
+    <string name="share_sending">正在发送到 <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <string name="find_ringing_title"><xliff:g id="name" example="Pixel">%1$s</xliff:g> 正在查找此电脑</string>
+    <string name="find_ringing_text">点击以停止响铃。</string>
+    <string name="find_stop">停止</string>
+    <string name="handoff_title">从 <xliff:g id="name" example="Pixel">%1$s</xliff:g> 继续</string>
+    <string name="ping_received">已收到设备信号</string>
+
+    <string name="channel_media">手机媒体</string>
+    <string name="media_previous">上一首</string>
+    <string name="media_play_pause">播放或暂停</string>
+    <string name="media_next">下一首</string>
+    <string name="notification_listener_label">CapivaConnect：将通知同步到手机</string>
+
+    <string name="messages_title">短信</string>
+    <string name="messages_new">新建</string>
+    <string name="messages_empty">尚无会话。</string>
+    <string name="messages_pick">选择一个会话。</string>
+    <string name="messages_no_phone">未连接手机，请在手机上打开 CapivaConnect。</string>
+    <string name="messages_to">收件人（手机号）</string>
+    <string name="messages_write">输入信息</string>
+    <string name="messages_send">发送</string>
+    <string name="settings_open_messages">打开短信</string>
+
+    <string name="settings_pc_notifications">此电脑的通知</string>
+    <string name="settings_pc_notifications_switch">在手机上显示</string>
+    <string name="settings_pc_notifications_hint">请同时在手机应用中开启“电脑通知”。</string>
+    <string name="settings_choose_apps">选择应用</string>
+    <string name="settings_hide_apps">隐藏应用</string>
+</resources>
