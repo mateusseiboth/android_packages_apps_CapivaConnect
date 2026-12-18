@@ -73,7 +73,7 @@
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> file</item>
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> files</item>
     </plurals>
-    <string name="transfer_progress"><xliff:g id="percent" example="45">%1$d</xliff:g>% (<xliff:g id="done" example="12 MB">%2$s</xliff:g> of <xliff:g id="total" example="30 MB">%3$s</xliff:g>)</string>
+    <string name="transfer_progress"><xliff:g id="percent" example="45">%1$d</xliff:g>%% (<xliff:g id="done" example="12 MB">%2$s</xliff:g> of <xliff:g id="total" example="30 MB">%3$s</xliff:g>)</string>
     <string name="transfer_send_failed">Couldn\'t send <xliff:g id="file" example="report.pdf">%1$s</xliff:g>.</string>
     <string name="transfer_receive_failed">Couldn\'t receive <xliff:g id="file" example="report.pdf">%1$s</xliff:g>.</string>
     <string name="transfer_send_failed_some">Couldn\'t send <xliff:g id="failed" example="1">%1$d</xliff:g> of <xliff:g id="count" example="3">%2$d</xliff:g> files to <xliff:g id="name" example="Pixel">%3$s</xliff:g>.</string>
