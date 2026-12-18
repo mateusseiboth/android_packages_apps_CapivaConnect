@@ -58,14 +58,25 @@
     <string name="gallery_saved"><xliff:g id="file" example="IMG_1.jpg">%1$s</xliff:g> salva em Downloads</string>
     <string name="gallery_failed">Não deu para trazer a foto do <xliff:g id="name" example="Pixel">%1$s</xliff:g>. Tente de novo.</string>
     <string name="share_file_received"><xliff:g id="file" example="relatorio.pdf">%1$s</xliff:g> recebido do <xliff:g id="name" example="Pixel">%2$s</xliff:g></string>
-    <string name="share_file_failed">Um arquivo do <xliff:g id="name" example="Pixel">%1$s</xliff:g> não chegou. Envie de novo.</string>
     <string name="share_url_received">Link do <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
     <string name="share_text_received">Texto do <xliff:g id="name" example="Pixel">%1$s</xliff:g> copiado</string>
-    <string name="share_send_failed">Alguns arquivos não chegaram ao <xliff:g id="name" example="Pixel">%1$s</xliff:g>. Envie de novo.</string>
     <plurals name="share_sent">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> arquivo enviado ao <xliff:g id="name" example="Pixel">%2$s</xliff:g></item>
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> arquivos enviados ao <xliff:g id="name" example="Pixel">%2$s</xliff:g></item>
     </plurals>
+    <string name="transfer_receiving">Recebendo do <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <plurals name="transfer_files">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> arquivo</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> arquivos</item>
+    </plurals>
+    <string name="transfer_progress"><xliff:g id="percent" example="45">%1$d</xliff:g>% (<xliff:g id="done" example="12 MB">%2$s</xliff:g> de <xliff:g id="total" example="30 MB">%3$s</xliff:g>)</string>
+    <string name="transfer_send_failed">Não foi possível enviar <xliff:g id="file" example="report.pdf">%1$s</xliff:g>.</string>
+    <string name="transfer_receive_failed">Não foi possível receber <xliff:g id="file" example="report.pdf">%1$s</xliff:g>.</string>
+    <string name="transfer_send_failed_some">Não foi possível enviar <xliff:g id="failed" example="1">%1$d</xliff:g> de <xliff:g id="count" example="3">%2$d</xliff:g> arquivos ao <xliff:g id="name" example="Pixel">%3$s</xliff:g>.</string>
+    <string name="transfer_reason_space">Falta espaço livre.</string>
+    <string name="transfer_reason_timeout">O outro aparelho não respondeu.</string>
+    <string name="transfer_reason_connection">A conexão foi perdida.</string>
+    <string name="transfer_reason_unknown">Tente de novo.</string>
     <string name="share_no_phone">Nenhum celular conectado. Abra o CapivaConnect no celular.</string>
     <string name="share_sending">Enviando ao <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
     <string name="find_ringing_title"><xliff:g id="name" example="Pixel">%1$s</xliff:g> está procurando este computador</string>

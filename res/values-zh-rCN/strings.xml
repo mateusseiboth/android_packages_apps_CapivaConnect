@@ -61,13 +61,23 @@
     <string name="gallery_saved"><xliff:g id="file" example="IMG_1.jpg">%1$s</xliff:g> 已保存到“下载”</string>
     <string name="gallery_failed">无法从 <xliff:g id="name" example="Pixel">%1$s</xliff:g> 获取照片，请重试。</string>
     <string name="share_file_received">已从 <xliff:g id="name" example="Pixel">%2$s</xliff:g> 收到 <xliff:g id="file" example="report.pdf">%1$s</xliff:g></string>
-    <string name="share_file_failed">来自 <xliff:g id="name" example="Pixel">%1$s</xliff:g> 的文件未能送达，请重新发送。</string>
     <string name="share_url_received">来自 <xliff:g id="name" example="Pixel">%1$s</xliff:g> 的链接</string>
     <string name="share_text_received">已复制来自 <xliff:g id="name" example="Pixel">%1$s</xliff:g> 的文本</string>
-    <string name="share_send_failed">部分文件未能发送到 <xliff:g id="name" example="Pixel">%1$s</xliff:g>，请重新发送。</string>
     <plurals name="share_sent">
         <item quantity="other">已向 <xliff:g id="name" example="Pixel">%2$s</xliff:g> 发送 <xliff:g id="count" example="3">%1$d</xliff:g> 个文件</item>
     </plurals>
+    <string name="transfer_receiving">正在从 <xliff:g id="name" example="Pixel">%1$s</xliff:g> 接收</string>
+    <plurals name="transfer_files">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> 个文件</item>
+    </plurals>
+    <string name="transfer_progress"><xliff:g id="percent" example="45">%1$d</xliff:g>%（<xliff:g id="done" example="12 MB">%2$s</xliff:g> / <xliff:g id="total" example="30 MB">%3$s</xliff:g>）</string>
+    <string name="transfer_send_failed">无法发送 <xliff:g id="file" example="report.pdf">%1$s</xliff:g>。</string>
+    <string name="transfer_receive_failed">无法接收 <xliff:g id="file" example="report.pdf">%1$s</xliff:g>。</string>
+    <string name="transfer_send_failed_some">向 <xliff:g id="name" example="Pixel">%3$s</xliff:g> 发送 <xliff:g id="count" example="3">%2$d</xliff:g> 个文件中有 <xliff:g id="failed" example="1">%1$d</xliff:g> 个失败。</string>
+    <string name="transfer_reason_space">可用空间不足。</string>
+    <string name="transfer_reason_timeout">对方没有响应。</string>
+    <string name="transfer_reason_connection">连接已断开。</string>
+    <string name="transfer_reason_unknown">请重试。</string>
     <string name="share_no_phone">未连接手机，请在手机上打开 CapivaConnect。</string>
     <string name="share_sending">正在发送到 <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
     <string name="find_ringing_title"><xliff:g id="name" example="Pixel">%1$s</xliff:g> 正在查找此电脑</string>

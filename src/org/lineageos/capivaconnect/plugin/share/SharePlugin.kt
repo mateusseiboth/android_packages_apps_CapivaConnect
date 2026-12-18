@@ -12,6 +12,7 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.OpenableColumns
 import android.util.Patterns
+import java.io.IOException
 import java.io.InputStream
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.launch
@@ -63,11 +64,19 @@ class SharePlugin(private val context: Context) : Plugin() {
 
     private fun receiveFile(device: Device, packet: Packet, payload: IncomingPayload) {
         val filename = packet.string("filename") ?: "file"
+        val transfer = Transfer(context, context.getString(R.string.transfer_receiving, device.name), filename, payload.size)
+        transfer.start()
         Connect.scope.launch {
-            val uri = runCatching { payload.open().use { Downloads.save(context, filename, it) } }.getOrNull()
-            val title = uri?.let { context.getString(R.string.share_file_received, filename, device.name) } ?: context.getString(R.string.share_file_failed, device.name)
-            val open = uri?.let { Downloads.viewIntent(it, Downloads.mimeOf(filename)) }
-            notify(title, null, open)
+            val result =
+                runCatching {
+                    payload.open().use { input -> Downloads.save(context, filename, TransferInputStream(input, transfer, transfer::update)) }
+                }
+            val uri = result.getOrNull()
+            if (uri != null) {
+                transfer.finish(context.getString(R.string.share_file_received, filename, device.name), Downloads.viewIntent(uri, Downloads.mimeOf(filename)))
+            } else {
+                transfer.finishFailed(context.getString(R.string.transfer_receive_failed, filename), result.exceptionOrNull())
+            }
         }
     }
 
@@ -132,22 +141,47 @@ class SharePlugin(private val context: Context) : Plugin() {
             .getOrNull()
 
     private suspend fun upload(device: Device, files: List<PendingFile>) {
-        val total = files.sumOf { it.size.coerceAtLeast(0) }
+        val sizes = files.map { it.size }
+        val total = if (sizes.any { it < 0 }) 0L else sizes.sum()
+        val label =
+            if (files.size == 1) files.first().name else context.resources.getQuantityString(R.plurals.transfer_files, files.size, files.size)
+        val transfer = Transfer(context, context.getString(R.string.share_sending, device.name), label, total)
+        transfer.start()
         device.send(
             Packet.create(PacketTypes.SHARE_REQUEST_UPDATE) {
                 put("numberOfFiles", files.size)
                 put("totalPayloadSize", total)
             }
         )
-        val failures = files.count { file -> !uploadOne(device, file, files.size, total) }
-        val title =
-            if (failures > 0) context.getString(R.string.share_send_failed, device.name)
-            else context.resources.getQuantityString(R.plurals.share_sent, files.size, files.size, device.name)
-        notify(title, null, null)
+        var sentBefore = 0L
+        val errors = mutableListOf<Throwable>()
+        for (file in files) {
+            val base = sentBefore
+            uploadOne(device, file, files.size, total, transfer, base)?.let { errors += it }
+            sentBefore += file.size.coerceAtLeast(0)
+        }
+        finishUpload(device, transfer, files, errors)
     }
 
-    private suspend fun uploadOne(device: Device, file: PendingFile, count: Int, total: Long): Boolean {
-        val done = CompletableDeferred<Boolean>()
+    private fun finishUpload(device: Device, transfer: Transfer, files: List<PendingFile>, errors: List<Throwable>) {
+        val first = errors.firstOrNull()
+        if (first == null) {
+            transfer.finish(context.resources.getQuantityString(R.plurals.share_sent, files.size, files.size, device.name))
+            return
+        }
+        val text =
+            if (files.size == 1) context.getString(R.string.transfer_send_failed, files.first().name)
+            else context.getString(R.string.transfer_send_failed_some, errors.size, files.size, device.name)
+        transfer.finishFailed(text, first)
+    }
+
+    /** Null when the file went, the reason otherwise. */
+    private suspend fun uploadOne(device: Device, file: PendingFile, count: Int, total: Long, transfer: Transfer, base: Long): Throwable? {
+        if (transfer.cancelled) {
+            file.input.close()
+            return IOException("cancelled")
+        }
+        val done = CompletableDeferred<Throwable?>()
         val packet =
             Packet.create(PacketTypes.SHARE_REQUEST) {
                 put("filename", file.name)
@@ -158,16 +192,17 @@ class SharePlugin(private val context: Context) : Plugin() {
         val listener =
             object : PayloadListener {
                 override fun onFinished() {
-                    done.complete(true)
+                    done.complete(null)
                 }
 
                 override fun onFailed(error: Throwable) {
-                    done.complete(false)
+                    done.complete(error)
                 }
             }
-        if (!device.sendWithPayload(packet, OutgoingPayload(file.size) { file.input }, listener)) {
+        val input = TransferInputStream(file.input, transfer) { transfer.update(base + it) }
+        if (!device.sendWithPayload(packet, OutgoingPayload(file.size) { input }, listener)) {
             file.input.close()
-            return false
+            return IOException("connection closed")
         }
         return done.await()
     }

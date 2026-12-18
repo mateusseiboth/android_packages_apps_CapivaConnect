@@ -123,6 +123,7 @@
         <receiver android:name=".plugin.notifications.NotificationActionReceiver" android:exported="false" />
         <receiver android:name=".plugin.telephony.CallActionReceiver" android:exported="false" />
         <receiver android:name=".plugin.findmyphone.StopRingingReceiver" android:exported="false" />
+        <receiver android:name=".plugin.share.TransferCancelReceiver" android:exported="false" />
         <receiver android:name=".media.PhoneMediaReceiver" android:exported="false" />
 
         <provider
