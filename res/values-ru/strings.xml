@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name" translatable="false">CapivaConnect</string>
+    <string name="share_target_label">Отправить на телефон</string>
+    <string name="service_running">Готово к работе с телефоном</string>
+
+    <string name="channel_service">Подключение</string>
+    <string name="channel_pairing">Сопряжение</string>
+    <string name="channel_phone">Уведомления с телефона</string>
+    <string name="channel_calls">Звонки</string>
+    <string name="channel_transfers">Файлы и ссылки</string>
+    <string name="channel_find">Найти этот компьютер</string>
+
+    <!-- Settings screen -->
+    <string name="settings_main_switch">Использовать CapivaConnect</string>
+    <string name="settings_off_hint">Включите, чтобы пользоваться телефоном с этого компьютера.</string>
+    <string name="settings_this_computer">Этот компьютер</string>
+    <string name="settings_visible_as">Отображается как <xliff:g id="name" example="Notebook">%1$s</xliff:g></string>
+    <string name="settings_search_again">Искать снова</string>
+    <string name="settings_paired">Сопряжённые телефоны</string>
+    <string name="settings_nearby">Доступны в этой сети</string>
+    <string name="settings_add_by_address">Добавить по адресу</string>
+    <string name="settings_address_hint">IP-адрес телефона</string>
+    <string name="status_connected">Подключено</string>
+    <string name="status_out_of_reach">Не подключено</string>
+    <string name="status_available">Готов к сопряжению</string>
+    <string name="install_title">Установите приложение на телефон</string>
+    <string name="install_text">Установите CapivaConnect на телефон и откройте его в той же сети.</string>
+    <string name="install_qr_description">QR-код для установки CapivaConnect на телефон</string>
+
+    <!-- Pairing -->
+    <string name="pair_check_code">Убедитесь, что на телефоне показан тот же код:</string>
+    <string name="pair_request_title"><xliff:g id="name" example="Pixel">%1$s</xliff:g> хочет установить сопряжение</string>
+    <string name="pair_request_code">Код <xliff:g id="code" example="1A2B3C4D">%1$s</xliff:g>. Примите, если на телефоне показан такой же.</string>
+    <string name="pair_request_text">Примите, чтобы подключить телефон к этому компьютеру.</string>
+    <string name="pair_rejected">Сопряжение отклонено: <xliff:g id="name" example="Pixel">%1$s</xliff:g>.</string>
+    <string name="pair_unpaired_by_peer">Сопряжение с <xliff:g id="name" example="Pixel">%1$s</xliff:g> разорвано.</string>
+    <string name="pair_clock_skew">Не удалось установить сопряжение с <xliff:g id="name" example="Pixel">%1$s</xliff:g>. Проверьте дату и время на обоих устройствах.</string>
+    <string name="pair_unreachable">Не удаётся связаться с <xliff:g id="name" example="Pixel">%1$s</xliff:g>. Повторите попытку.</string>
+    <string name="pair_timeout">Время сопряжения с <xliff:g id="name" example="Pixel">%1$s</xliff:g> истекло. Повторите попытку.</string>
+
+    <string name="action_pair">Установить сопряжение</string>
+    <string name="action_unpair">Разорвать сопряжение</string>
+    <string name="action_accept">Принять</string>
+    <string name="action_decline">Отклонить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_add">Добавить</string>
+    <string name="action_reply">Ответить</string>
+
+    <!-- What comes from the phone -->
+    <string name="battery_low_title">Низкий заряд батареи: <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <string name="battery_low_text">Осталось <xliff:g id="percent" example="15">%1$d</xliff:g>%%. Подключите зарядное устройство.</string>
+    <string name="phone_notification_subtext"><xliff:g id="app" example="Messages">%1$s</xliff:g> на устройстве <xliff:g id="name" example="Pixel">%2$s</xliff:g></string>
+    <string name="call_ringing">Звонок от <xliff:g id="caller" example="Ana">%1$s</xliff:g></string>
+    <string name="call_talking">Разговор с <xliff:g id="caller" example="Ana">%1$s</xliff:g></string>
+    <string name="call_missed">Пропущенный звонок от <xliff:g id="caller" example="Ana">%1$s</xliff:g></string>
+    <string name="call_unknown">Неизвестный номер</string>
+    <string name="call_answer">Ответить</string>
+    <string name="call_reject">Отклонить</string>
+    <string name="call_mute">Заглушить</string>
+    <string name="call_hang_up">Завершить</string>
+    <string name="gallery_saved">Сохранено в «Загрузки»: <xliff:g id="file" example="IMG_1.jpg">%1$s</xliff:g></string>
+    <string name="gallery_failed">Не удалось получить фото с устройства <xliff:g id="name" example="Pixel">%1$s</xliff:g>. Повторите попытку.</string>
+    <string name="share_file_received">Получено от <xliff:g id="name" example="Pixel">%2$s</xliff:g>: <xliff:g id="file" example="report.pdf">%1$s</xliff:g></string>
+    <string name="share_url_received">Ссылка от <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <string name="share_text_received">Текст от <xliff:g id="name" example="Pixel">%1$s</xliff:g> скопирован</string>
+    <plurals name="share_sent">
+        <item quantity="one">Отправлен <xliff:g id="count" example="1">%1$d</xliff:g> файл на устройство <xliff:g id="name" example="Pixel">%2$s</xliff:g></item>
+        <item quantity="few">Отправлено <xliff:g id="count" example="2">%1$d</xliff:g> файла на устройство <xliff:g id="name" example="Pixel">%2$s</xliff:g></item>
+        <item quantity="many">Отправлено <xliff:g id="count" example="5">%1$d</xliff:g> файлов на устройство <xliff:g id="name" example="Pixel">%2$s</xliff:g></item>
+        <item quantity="other">Отправлено <xliff:g id="count" example="3">%1$d</xliff:g> файла на устройство <xliff:g id="name" example="Pixel">%2$s</xliff:g></item>
+    </plurals>
+    <string name="transfer_receiving">Получение с устройства <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <plurals name="transfer_files">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> файл</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> файла</item>
+        <item quantity="many"><xliff:g id="count" example="5">%1$d</xliff:g> файлов</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> файла</item>
+    </plurals>
+    <string name="transfer_progress"><xliff:g id="percent" example="45">%1$d</xliff:g>%% (<xliff:g id="done" example="12 MB">%2$s</xliff:g> из <xliff:g id="total" example="30 MB">%3$s</xliff:g>)</string>
+    <string name="transfer_send_failed">Не удалось отправить: <xliff:g id="file" example="report.pdf">%1$s</xliff:g>.</string>
+    <string name="transfer_receive_failed">Не удалось получить: <xliff:g id="file" example="report.pdf">%1$s</xliff:g>.</string>
+    <string name="transfer_send_failed_some">Не удалось отправить файлов: <xliff:g id="failed" example="1">%1$d</xliff:g> из <xliff:g id="count" example="3">%2$d</xliff:g> на устройство <xliff:g id="name" example="Pixel">%3$s</xliff:g>.</string>
+    <string name="transfer_reason_space">Недостаточно свободного места.</string>
+    <string name="transfer_reason_timeout">Другое устройство не ответило.</string>
+    <string name="transfer_reason_connection">Соединение потеряно.</string>
+    <string name="transfer_reason_unknown">Повторите попытку.</string>
+    <string name="share_no_phone">Телефон не подключён. Откройте CapivaConnect на телефоне.</string>
+    <string name="share_sending">Отправка на устройство <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <string name="find_ringing_title"><xliff:g id="name" example="Pixel">%1$s</xliff:g> ищет этот компьютер</string>
+    <string name="find_ringing_text">Нажмите, чтобы остановить звук.</string>
+    <string name="find_stop">Остановить</string>
+    <string name="handoff_title">Продолжить с устройства <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <string name="ping_received">Пинг</string>
+
+    <string name="channel_media">Мультимедиа телефона</string>
+    <string name="media_previous">Предыдущий</string>
+    <string name="media_play_pause">Воспроизведение или пауза</string>
+    <string name="media_next">Следующий</string>
+    <string name="notification_listener_label">CapivaConnect: уведомления на телефон</string>
+
+    <string name="messages_title">Сообщения</string>
+    <string name="messages_new">Новое</string>
+    <string name="messages_empty">Бесед пока нет.</string>
+    <string name="messages_pick">Выберите беседу.</string>
+    <string name="messages_no_phone">Телефон не подключён. Откройте CapivaConnect на телефоне.</string>
+    <string name="messages_to">Кому (номер телефона)</string>
+    <string name="messages_write">Напишите сообщение</string>
+    <string name="messages_send">Отправить</string>
+    <string name="settings_open_messages">Открыть сообщения</string>
+
+    <string name="settings_pc_notifications">Уведомления этого компьютера</string>
+    <string name="settings_pc_notifications_switch">Показывать их на телефоне</string>
+    <string name="settings_pc_notifications_hint">Включите «Уведомления ПК» и в приложении на телефоне.</string>
+    <string name="settings_choose_apps">Выбрать приложения</string>
+    <string name="settings_hide_apps">Скрыть приложения</string>
+</resources>
