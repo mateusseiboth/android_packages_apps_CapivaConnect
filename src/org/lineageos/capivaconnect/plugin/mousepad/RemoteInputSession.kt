@@ -25,8 +25,10 @@ import org.lineageos.capivaconnect.protocol.Packet
 /**
  * One phone controlling this computer: a virtual mouse and a virtual keyboard (uinput devices made
  * by the input service, INJECT_EVENTS), so the pointer moves and shows like a real mouse's and keys
- * go where a real keyboard's would. Neither is tied to a display: the pointer goes where the mouse
- * cursor is (the focused display), keys to the focused window. Runs on one thread, in packet order.
+ * go where a real keyboard's would. Android 17 makes every virtual mouse name a display, so the
+ * mouse names the default display (ASSOCIATE_INPUT_DEVICE_TO_DISPLAY): while the displays form a
+ * topology the pointer still moves over all of them like a real mouse's. The keyboard names none,
+ * so keys go to the focused window of the focused display. Runs on one thread, in packet order.
  * The screen view points at a spot of a display with [pointAt] and [dragTo].
  */
 class RemoteInputSession private constructor(
@@ -273,11 +275,22 @@ class RemoteInputSession private constructor(
                 for (n in 0 until 12) put(21 + n, KeyEvent.KEYCODE_F1 + n)
             }
 
+        /**
+         * The virtual keyboard's USB-style ids, only so the input reader finds its configuration
+         * (device/pc keyboard/Vendor_1209_Product_c0c1.idc, `keyboard.orientationAware = 0`). A uinput
+         * device is internal for the reader, and an internal keyboard without that line is tied to the
+         * built-in panel: it would then name display 0 instead of none, the input service would wait a
+         * minute for a keyboard with no display and give up. The same line is the default of every USB
+         * keyboard, so a real device with these ids loses nothing.
+         */
+        private const val KEYBOARD_VENDOR_ID = 0x1209
+        private const val KEYBOARD_PRODUCT_ID = 0xc0c1
+
         /** Builds the session; a keyboard the input service refuses falls back to injected key events. */
         fun create(input: InputManager, deviceName: String): RemoteInputSession {
             val name = deviceName.take(MAX_NAME_CHARS)
             val mouse =
-                runCatching { input.createVirtualMouse(VirtualMouseConfig.Builder().setInputDeviceName("$name mouse").setAssociatedDisplayId(Display.INVALID_DISPLAY).build()) }
+                runCatching { input.createVirtualMouse(VirtualMouseConfig.Builder().setInputDeviceName("$name mouse").setAssociatedDisplayId(Display.DEFAULT_DISPLAY).build()) }
                     .onFailure { Log.e(TAG, "no virtual mouse", it) }
                     .getOrNull()
             val keyboard =
@@ -285,6 +298,8 @@ class RemoteInputSession private constructor(
                         input.createVirtualKeyboard(
                             VirtualKeyboardConfig.Builder()
                                 .setInputDeviceName("$name keyboard")
+                                .setVendorId(KEYBOARD_VENDOR_ID)
+                                .setProductId(KEYBOARD_PRODUCT_ID)
                                 .setAssociatedDisplayId(Display.INVALID_DISPLAY)
                                 .setLanguageTag(VirtualKeyboardConfig.DEFAULT_LANGUAGE_TAG)
                                 .setLayoutType(VirtualKeyboardConfig.DEFAULT_LAYOUT_TYPE)

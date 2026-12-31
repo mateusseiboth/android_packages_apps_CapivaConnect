@@ -42,9 +42,14 @@ off in **Settings > Connected devices > CapivaConnect**, and then nothing listen
   phone can never type into the lock screen or another user's session.
 - **A real mouse and keyboard.** The first input opens a session: a virtual mouse and a virtual
   keyboard made by the input service (`InputManager.createVirtualMouse`/`createVirtualKeyboard`,
-  INJECT_EVENTS from the platform signature, uinput inside system_server). Neither is tied to a
-  display, so the cursor shows and moves like a USB mouse's (on the display the cursor is on) and
-  keys go to the focused window. Moves keep their sub-pixel rest; scrolling uses the high
+  INJECT_EVENTS from the platform signature, uinput inside system_server). Android 17 requires a
+  display for every virtual mouse, so the mouse names the default display
+  (ASSOCIATE_INPUT_DEVICE_TO_DISPLAY, signature); while the displays form a topology the cursor
+  still moves over all of them like a USB mouse's. The keyboard names no display, so keys go to the
+  focused window of the focused display. It carries the ids 1209:c0c1 only so the input reader reads
+  device/pc's `Vendor_1209_Product_c0c1.idc` (`keyboard.orientationAware = 0`): without it a uinput
+  keyboard counts as built in, gets tied to the laptop panel, and the input service gives it up
+  after a minute. Moves keep their sub-pixel rest; scrolling uses the high
   resolution wheel, the content following the fingers like on the Linux side (10 phone units per
   notch). `singlehold`/`singlerelease` hold the left button for dragging. Text goes key by key
   through the virtual keyboard's US character map (Shift included); characters no key makes

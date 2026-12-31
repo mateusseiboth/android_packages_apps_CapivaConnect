@@ -32,6 +32,9 @@
 
     <!-- A phone allowed in the settings moves the pointer and types here: a virtual mouse and keyboard. -->
     <uses-permission android:name="android.permission.INJECT_EVENTS" />
+    <!-- Android 17: the virtual mouse must name a display (the default one), and the input service
+         ties it there only for a caller with this permission (signature). -->
+    <uses-permission android:name="android.permission.ASSOCIATE_INPUT_DEVICE_TO_DISPLAY" />
 
     <!-- A phone sees this screen: a media projection granted here after the person agreed (or chose
          to remember that phone), in a foreground service of type mediaProjection. -->

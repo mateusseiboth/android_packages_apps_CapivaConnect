@@ -13,7 +13,10 @@
 - UI text: English in `res/values`, pt-BR in `res/values-pt`; what happened and what to do, no em dash, no
   design explanations.
 - Remote control (`plugin/mousepad`): virtual mouse and keyboard from `InputManager.createVirtualMouse`/
-  `createVirtualKeyboard` (INJECT_EVENTS), never tied to a display. Per phone, off by default, stored in the
+  `createVirtualKeyboard` (INJECT_EVENTS). Android 17: the mouse must name a display, so it names
+  `DEFAULT_DISPLAY` (ASSOCIATE_INPUT_DEVICE_TO_DISPLAY; other displays need the caller to own them).
+  The keyboard names none (keys follow focus) and carries ids 1209:c0c1 for device/pc's
+  `keyboard/Vendor_1209_Product_c0c1.idc`; change both together. Per phone, off by default, stored in the
   pairing record; input only while the person's user is in front and unlocked. Keep those three rules.
   No Allow button anywhere: the per-phone switch in the settings is the only permission (owner).
 - Screen on the phone (`plugin/screen`): needs that phone's Remote control on; consent dialog every
