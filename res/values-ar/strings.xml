@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name" translatable="false">مُوصِّل كابيفا</string>
+    <string name="share_target_label">إرسال إلى الهاتف</string>
+    <string name="service_running">جاهز لهاتفك</string>
+
+    <string name="channel_service">الاتصال</string>
+    <string name="channel_pairing">الاقتران</string>
+    <string name="channel_phone">إشعارات الهاتف</string>
+    <string name="channel_calls">المكالمات</string>
+    <string name="channel_transfers">الملفات والروابط</string>
+    <string name="channel_find">العثور على هذا الحاسوب</string>
+
+    <!-- Settings screen -->
+    <string name="settings_main_switch">استخدام مُوصِّل كابيفا</string>
+    <string name="settings_off_hint">فعّله لاستخدام هاتفك من هذا الحاسوب.</string>
+    <string name="settings_this_computer">هذا الحاسوب</string>
+    <string name="settings_visible_as">مرئي باسم <xliff:g id="name" example="Notebook">%1$s</xliff:g></string>
+    <string name="settings_search_again">البحث مرة أخرى</string>
+    <string name="settings_paired">الهواتف المقترنة</string>
+    <string name="settings_nearby">متوفر على هذه الشبكة</string>
+    <string name="settings_add_by_address">إضافة بالعنوان</string>
+    <string name="settings_address_hint">عنوان IP للهاتف</string>
+    <string name="status_connected">متصل</string>
+    <string name="status_out_of_reach">غير متصل</string>
+    <string name="status_available">جاهز للاقتران</string>
+    <string name="install_title">الحصول على تطبيق الهاتف</string>
+    <string name="install_text">ثبّت مُوصِّل كابيفا على هاتفك وافتحه على الشبكة نفسها.</string>
+    <string name="install_qr_description">رمز QR لتثبيت مُوصِّل كابيفا على هاتفك</string>
+
+    <!-- Pairing -->
+    <string name="pair_check_code">تحقق من أن هاتفك يعرض الرمز نفسه:</string>
+    <string name="pair_request_title">يريد <xliff:g id="name" example="Pixel">%1$s</xliff:g> الاقتران</string>
+    <string name="pair_request_code">الرمز <xliff:g id="code" example="1A2B3C4D">%1$s</xliff:g>. اقبل إذا كان هاتفك يعرض الرمز نفسه.</string>
+    <string name="pair_request_text">اقبل لتوصيله بهذا الحاسوب.</string>
+    <string name="pair_rejected">رفض <xliff:g id="name" example="Pixel">%1$s</xliff:g> الاقتران.</string>
+    <string name="pair_unpaired_by_peer">لم يعد <xliff:g id="name" example="Pixel">%1$s</xliff:g> مقترناً.</string>
+    <string name="pair_clock_skew">فشل الاقتران مع <xliff:g id="name" example="Pixel">%1$s</xliff:g>. تحقق من التاريخ والوقت على كلا الجهازين.</string>
+    <string name="pair_unreachable">يتعذر الوصول إلى <xliff:g id="name" example="Pixel">%1$s</xliff:g>. حاول مرة أخرى.</string>
+    <string name="pair_timeout">انتهت مهلة الاقتران مع <xliff:g id="name" example="Pixel">%1$s</xliff:g>. حاول مرة أخرى.</string>
+
+    <string name="action_pair">إقران</string>
+    <string name="action_unpair">إلغاء الاقتران</string>
+    <string name="action_accept">قبول</string>
+    <string name="action_decline">رفض</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_add">إضافة</string>
+    <string name="action_reply">رد</string>
+
+    <!-- What comes from the phone -->
+    <string name="battery_low_title">بطارية منخفضة على <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <string name="battery_low_text">متبقي <xliff:g id="percent" example="15">%1$d</xliff:g>%%. وصّل الشاحن.</string>
+    <string name="phone_notification_subtext"><xliff:g id="app" example="Messages">%1$s</xliff:g> على <xliff:g id="name" example="Pixel">%2$s</xliff:g></string>
+    <string name="call_ringing">مكالمة من <xliff:g id="caller" example="Ana">%1$s</xliff:g></string>
+    <string name="call_talking">في مكالمة مع <xliff:g id="caller" example="Ana">%1$s</xliff:g></string>
+    <string name="call_missed">مكالمة فائتة من <xliff:g id="caller" example="Ana">%1$s</xliff:g></string>
+    <string name="call_unknown">رقم غير معروف</string>
+    <string name="call_answer">رد</string>
+    <string name="call_reject">رفض</string>
+    <string name="call_mute">صامت</string>
+    <string name="call_hang_up">إنهاء المكالمة</string>
+    <string name="gallery_saved">تم حفظ <xliff:g id="file" example="IMG_1.jpg">%1$s</xliff:g> في التنزيلات</string>
+    <string name="gallery_failed">تعذّر الحصول على الصورة من <xliff:g id="name" example="Pixel">%1$s</xliff:g>. حاول مرة أخرى.</string>
+    <string name="share_file_received">تم استلام <xliff:g id="file" example="report.pdf">%1$s</xliff:g> من <xliff:g id="name" example="Pixel">%2$s</xliff:g></string>
+    <string name="share_url_received">رابط من <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <string name="share_text_received">تم نسخ نص من <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <plurals name="share_sent">
+        <item quantity="one">تم إرسال <xliff:g id="count" example="1">%1$d</xliff:g> ملف إلى <xliff:g id="name" example="Pixel">%2$s</xliff:g></item>
+        <item quantity="other">تم إرسال <xliff:g id="count" example="3">%1$d</xliff:g> ملفات إلى <xliff:g id="name" example="Pixel">%2$s</xliff:g></item>
+    </plurals>
+    <string name="transfer_receiving">جارٍ الاستلام من <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <plurals name="transfer_files">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ملف</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> ملفات</item>
+    </plurals>
+    <string name="transfer_progress"><xliff:g id="percent" example="45">%1$d</xliff:g>%% (<xliff:g id="done" example="12 MB">%2$s</xliff:g> من <xliff:g id="total" example="30 MB">%3$s</xliff:g>)</string>
+    <string name="transfer_send_failed">تعذّر إرسال <xliff:g id="file" example="report.pdf">%1$s</xliff:g>.</string>
+    <string name="transfer_receive_failed">تعذّر استلام <xliff:g id="file" example="report.pdf">%1$s</xliff:g>.</string>
+    <string name="transfer_send_failed_some">تعذّر إرسال <xliff:g id="failed" example="1">%1$d</xliff:g> من <xliff:g id="count" example="3">%2$d</xliff:g> ملفات إلى <xliff:g id="name" example="Pixel">%3$s</xliff:g>.</string>
+    <string name="transfer_reason_space">لا توجد مساحة فارغة كافية.</string>
+    <string name="transfer_reason_timeout">لم يرد الجهاز الآخر.</string>
+    <string name="transfer_reason_connection">فُقد الاتصال.</string>
+    <string name="transfer_reason_unknown">حاول مرة أخرى.</string>
+    <string name="share_no_phone">لا يوجد هاتف متصل. افتح مُوصِّل كابيفا على هاتفك.</string>
+    <string name="share_sending">جارٍ الإرسال إلى <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <string name="find_ringing_title">يبحث <xliff:g id="name" example="Pixel">%1$s</xliff:g> عن هذا الحاسوب</string>
+    <string name="find_ringing_text">انقر لإيقاف الصوت.</string>
+    <string name="find_stop">إيقاف</string>
+    <string name="handoff_title">المتابعة من <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <string name="ping_received">Ping</string>
+
+    <string name="channel_media">وسائط الهاتف</string>
+    <string name="media_previous">السابق</string>
+    <string name="media_play_pause">تشغيل أو إيقاف مؤقت</string>
+    <string name="media_next">التالي</string>
+    <string name="notification_listener_label">مُوصِّل كابيفا: الإشعارات إلى الهاتف</string>
+
+    <string name="messages_title">الرسائل</string>
+    <string name="messages_new">جديد</string>
+    <string name="messages_empty">لا توجد محادثات بعد.</string>
+    <string name="messages_pick">اختر محادثة.</string>
+    <string name="messages_no_phone">لا يوجد هاتف متصل. افتح مُوصِّل كابيفا على هاتفك.</string>
+    <string name="messages_to">إلى (رقم الهاتف)</string>
+    <string name="messages_write">اكتب رسالة</string>
+    <string name="messages_send">إرسال</string>
+    <string name="settings_open_messages">فتح الرسائل</string>
+
+    <string name="settings_pc_notifications">إشعارات هذا الحاسوب</string>
+    <string name="settings_pc_notifications_switch">إظهارها على الهاتف</string>
+    <string name="settings_pc_notifications_hint">فعّل "إشعارات الحاسوب" في تطبيق الهاتف أيضاً.</string>
+    <string name="settings_choose_apps">اختيار التطبيقات</string>
+    <string name="settings_hide_apps">إخفاء التطبيقات</string>
+
+    <string name="channel_remote_input">التحكم عن بُعد</string>
+    <string name="remote_input_active_title">يتحكم <xliff:g id="name" example="Pixel">%1$s</xliff:g> في هذا الحاسوب</string>
+    <string name="remote_input_active_text">انقر على إيقاف التشغيل لإيقافه.</string>
+    <string name="remote_input_turn_off">إيقاف التشغيل</string>
+    <string name="remote_input_request_title">يريد <xliff:g id="name" example="Pixel">%1$s</xliff:g> التحكم في هذا الحاسوب</string>
+    <string name="remote_input_request_text">انقر لفتح الإعدادات وتفعيل التحكم عن بُعد لهذا الهاتف.</string>
+    <string name="settings_remote_input">التحكم عن بُعد</string>
+    <string name="settings_remote_input_hint">استخدم هذا الهاتف كلوحة لمس ولوحة مفاتيح.</string>
+    <string name="settings_screen_remembered">إظهار الشاشة دون سؤال</string>
+    <string name="settings_screen_remembered_hint">يمكن لهذا الهاتف عرض هذه الشاشة والتحكم بها دون موافقتك في كل مرة.</string>
+
+    <string name="screen_consent_title">يريد <xliff:g id="name" example="Pixel">%1$s</xliff:g> رؤية هذه الشاشة</string>
+    <string name="screen_consent_text">سيرى الهاتف كل ما على الشاشة ويمكنه استخدام الماوس ولوحة المفاتيح.</string>
+    <string name="screen_consent_remember">تذكّر هذا الهاتف</string>
+    <string name="screen_consent_allow">سماح</string>
+    <string name="screen_consent_deny">عدم السماح</string>
+    <string name="screen_active_title">يعرض <xliff:g id="name" example="Pixel">%1$s</xliff:g> هذه الشاشة</string>
+    <string name="screen_active_text">انقر على إيقاف لإنهائه.</string>
+    <string name="screen_stop">إيقاف</string>
+
+    <string name="channel_hotspot">نقطة اتصال فورية</string>
+    <string name="settings_hotspot">نقطة اتصال فورية</string>
+    <string name="settings_hotspot_hint">عندما لا يتوفر إنترنت على هذا الحاسوب، اعرض الاتصال عبر هذا الهاتف.</string>
+    <string name="hotspot_offer_title">لا يوجد إنترنت. الاتصال عبر <xliff:g id="name" example="Pixel">%1$s</xliff:g>؟</string>
+    <string name="hotspot_offer_reachable">انقر على اتصال.</string>
+    <string name="hotspot_offer_unreachable">شغّل نقطة الاتصال على الهاتف، ثم انقر على اتصال.</string>
+    <string name="hotspot_battery">البطارية <xliff:g id="percent" example="80">%1$d</xliff:g>%%.</string>
+    <string name="hotspot_signal">الإشارة <xliff:g id="level" example="3">%1$d</xliff:g> من 4.</string>
+    <string name="hotspot_signal_network">إشارة <xliff:g id="network" example="5G">%1$s</xliff:g> <xliff:g id="level" example="3">%2$d</xliff:g> من 4.</string>
+    <string name="hotspot_connect">اتصال</string>
+    <string name="hotspot_asking_title">جارٍ طلب نقطة الاتصال من <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <string name="hotspot_asking_text">أبقِ الهاتف قريباً.</string>
+    <string name="hotspot_turn_on_title">شغّل نقطة الاتصال على <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <string name="hotspot_turn_on_text">يتصل هذا الحاسوب بمجرد تشغيلها.</string>
+    <string name="hotspot_not_set_up_title">لا توجد نقطة اتصال مُعدّة على <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <string name="hotspot_not_set_up_text">في تطبيق مُوصِّل كابيفا على الهاتف، افتح الإعدادات واكتب اسم نقطة الاتصال وكلمة المرور.</string>
+    <string name="hotspot_joined_title">متصل عبر <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <string name="hotspot_joined_text">انقر على قطع الاتصال عند الانتهاء.</string>
+    <string name="hotspot_disconnect">قطع الاتصال</string>
+    <string name="hotspot_failed_title">تعذّر الاتصال بنقطة اتصال <xliff:g id="name" example="Pixel">%1$s</xliff:g></string>
+    <string name="hotspot_failed_text">تحقق من أن نقطة الاتصال قيد التشغيل وحاول مرة أخرى.</string>
+</resources>
