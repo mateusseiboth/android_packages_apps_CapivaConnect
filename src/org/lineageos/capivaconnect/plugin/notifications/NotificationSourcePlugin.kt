@@ -3,6 +3,7 @@
 // computer's notifications go to the phone.
 package org.lineageos.capivaconnect.plugin.notifications
 
+import android.app.ActivityOptions
 import android.app.Notification
 import android.app.PendingIntent
 import android.app.RemoteInput
@@ -207,9 +208,17 @@ class NotificationSourcePlugin(private val context: Context) : Plugin(), PcNotif
 
     private fun onAction(packet: Packet) {
         val key = packet.string("key") ?: return
-        val title = packet.string("action") ?: return
-        val action = actions[key]?.firstOrNull { it.title.toString() == title } ?: return
-        runCatching { action.actionIntent.send() }.onFailure { Log.w(TAG, "action failed", it) }
+        val action = findAction(actions[key].orEmpty(), packet.int("actionIndex"), packet.string("action")) ?: return
+        runCatching { sendForUser(action.actionIntent) }.onFailure { Log.w(TAG, "action failed", it) }
+    }
+
+    /**
+     * The tapped action: by its place in the sent list ("actionIndex"), checked against the title
+     * in case the notification changed since; by the title alone for peers that send no index.
+     */
+    private fun findAction(usable: List<Notification.Action>, index: Int?, title: String?): Notification.Action? {
+        val byIndex = index?.let(usable::getOrNull)?.takeIf { title == null || it.title.toString() == title }
+        return byIndex ?: usable.firstOrNull { it.title.toString() == title }
     }
 
     private fun onReply(packet: Packet) {
@@ -219,7 +228,19 @@ class NotificationSourcePlugin(private val context: Context) : Plugin(), PcNotif
         val results = Bundle().apply { repliable.inputs.forEach { putCharSequence(it.resultKey, message) } }
         val intent = Intent().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         RemoteInput.addResultsToIntent(repliable.inputs.toTypedArray(), intent, results)
-        runCatching { repliable.intent.send(context, 0, intent) }.onFailure { Log.w(TAG, "reply failed", it) }
+        runCatching { sendForUser(repliable.intent, intent) }.onFailure { Log.w(TAG, "reply failed", it) }
+    }
+
+    /**
+     * The person tapped on the phone, so an action that opens an activity must open it here even
+     * though this app has no window. ALLOW_ALWAYS is the only mode that counts this app's
+     * START_ACTIVITIES_FROM_BACKGROUND (platform signature) for a PendingIntent it sends: ALLOWED
+     * leaves the permission out and ALLOW_IF_VISIBLE needs a visible window.
+     */
+    private fun sendForUser(pending: PendingIntent, fillIn: Intent? = null) {
+        val options =
+            ActivityOptions.makeBasic().setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOW_ALWAYS).toBundle()
+        pending.send(context, 0, fillIn, null, null, null, options)
     }
 
     private companion object {

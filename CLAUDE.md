@@ -26,4 +26,8 @@
 - Instant hotspot (`plugin/hotspot`): per-phone switch, off by default (owner). The PC joins with
   NETWORK_SETTINGS (`addNetwork`/`connect`/`forget`) and must forget the network when done. Phones
   cannot turn their hotspot on for a Play app; do not promise it.
+- A PendingIntent sent for a tap on the phone (notification actions and replies, `NotificationSourcePlugin`)
+  goes with `MODE_BACKGROUND_ACTIVITY_START_ALLOW_ALWAYS`: it is the only mode under which the app's
+  START_ACTIVITIES_FROM_BACKGROUND counts (ALLOWED ignores it, ALLOW_IF_VISIBLE needs a window). Bare
+  `send()` is blocked as a background activity start (#820). Actions are matched by `actionIndex`, then title.
 - README in English ending with Credits. Commits: no AI attribution lines.

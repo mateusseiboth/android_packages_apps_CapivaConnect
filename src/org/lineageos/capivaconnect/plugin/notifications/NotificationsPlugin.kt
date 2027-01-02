@@ -96,13 +96,15 @@ class NotificationsPlugin(private val context: Context) : Plugin() {
                 .setWhen(notification.time)
                 .setShowWhen(true)
                 .setAutoCancel(true)
+                // The app behind it lives on the phone: a tap closes it here and the phone keeps it.
+                .setContentIntent(Notifier.broadcastIntent(context, requestCode, NotificationActionReceiver.tap(context, device.id, notification.id)))
         notification.icon?.let { bytes -> BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.let { builder.setLargeIcon(Icon.createWithBitmap(it)) } }
         if (notification.isClearable) {
             builder.setDeleteIntent(Notifier.broadcastIntent(context, requestCode, NotificationActionReceiver.dismiss(context, device.id, notification.id)))
         }
         notification.replyId?.let { replyId -> builder.addAction(replyAction(requestCode, device.id, notification.id, replyId)) }
         notification.actions.forEachIndexed { index, action ->
-            val intent = NotificationActionReceiver.action(context, device.id, notification.id, action)
+            val intent = NotificationActionReceiver.action(context, device.id, notification.id, action, index)
             builder.addAction(Notification.Action.Builder(null, action, Notifier.broadcastIntent(context, requestCode + index + 1, intent)).build())
         }
         Notifier.show(context, tagOf(device.id), notification.id.hashCode(), builder.build())
@@ -117,11 +119,25 @@ class NotificationsPlugin(private val context: Context) : Plugin() {
 
     private fun tagOf(deviceId: String) = "phone:$deviceId"
 
-    fun sendAction(deviceId: String, id: String, action: String) =
+    /**
+     * [index] is the action's place in the list the phone sent, so two actions with the same title
+     * stay apart; without it (the panel sends only the title) it is looked up here. The title still
+     * goes for peers that match by it.
+     */
+    fun sendAction(deviceId: String, id: String, action: String, index: Int? = null) {
+        val actionIndex = index ?: findActionIndex(deviceId, id, action)
         send(deviceId, PacketTypes.NOTIFICATION_ACTION) {
             put("key", id)
             put("action", action)
+            actionIndex?.let { put("actionIndex", it) }
         }
+    }
+
+    private fun findActionIndex(deviceId: String, id: String, action: String): Int? =
+        notifications[deviceId]?.firstOrNull { it.id == id }?.actions?.indexOf(action)?.takeIf { it >= 0 }
+
+    /** A tap on the body: there is nothing of the phone's app to open here, so it only closes here. */
+    fun closeHere(deviceId: String, id: String) = Notifier.cancel(context, tagOf(deviceId), id.hashCode())
 
     /** The reply goes to the phone; the notification here is done. */
     fun sendReply(deviceId: String, id: String, replyId: String, message: String) {
@@ -150,7 +166,7 @@ class NotificationsPlugin(private val context: Context) : Plugin() {
     }
 }
 
-/** The buttons of the posted notifications: dismiss, the app's actions and the reply. */
+/** The buttons of the posted notifications: dismiss, the app's actions, the reply and a tap on the body. */
 class NotificationActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val plugin = Connect.plugins.get<NotificationsPlugin>()
@@ -159,10 +175,16 @@ class NotificationActionReceiver : BroadcastReceiver() {
         val strategies: Map<String, () -> Unit> =
             mapOf(
                 ACTION_DISMISS to { plugin.dismiss(deviceId, id) },
-                ACTION_INVOKE to { plugin.sendAction(deviceId, id, intent.getStringExtra(EXTRA_ACTION).orEmpty()) },
+                ACTION_INVOKE to { onInvoke(plugin, deviceId, id, intent) },
                 ACTION_REPLY to { onReply(plugin, deviceId, id, intent) },
+                ACTION_TAP to { plugin.closeHere(deviceId, id) },
             )
         strategies[intent.action]?.invoke()
+    }
+
+    private fun onInvoke(plugin: NotificationsPlugin, deviceId: String, id: String, intent: Intent) {
+        val index = intent.getIntExtra(EXTRA_INDEX, NO_INDEX).takeIf { it != NO_INDEX }
+        plugin.sendAction(deviceId, id, intent.getStringExtra(EXTRA_ACTION).orEmpty(), index)
     }
 
     private fun onReply(plugin: NotificationsPlugin, deviceId: String, id: String, intent: Intent) {
@@ -176,18 +198,23 @@ class NotificationActionReceiver : BroadcastReceiver() {
         private const val EXTRA_DEVICE = "device"
         private const val EXTRA_ID = "id"
         private const val EXTRA_ACTION = "action"
+        private const val EXTRA_INDEX = "index"
+        private const val NO_INDEX = -1
         private const val EXTRA_REPLY_ID = "replyId"
         private const val ACTION_DISMISS = "org.lineageos.capivaconnect.NOTIFICATION_DISMISS"
         private const val ACTION_INVOKE = "org.lineageos.capivaconnect.NOTIFICATION_ACTION"
         private const val ACTION_REPLY = "org.lineageos.capivaconnect.NOTIFICATION_REPLY"
+        private const val ACTION_TAP = "org.lineageos.capivaconnect.NOTIFICATION_TAP"
 
         private fun base(context: Context, action: String, deviceId: String, id: String) =
             Intent(context, NotificationActionReceiver::class.java).setAction(action).putExtra(EXTRA_DEVICE, deviceId).putExtra(EXTRA_ID, id)
 
         fun dismiss(context: Context, deviceId: String, id: String) = base(context, ACTION_DISMISS, deviceId, id)
 
-        fun action(context: Context, deviceId: String, id: String, action: String) =
-            base(context, ACTION_INVOKE, deviceId, id).putExtra(EXTRA_ACTION, action)
+        fun action(context: Context, deviceId: String, id: String, action: String, index: Int) =
+            base(context, ACTION_INVOKE, deviceId, id).putExtra(EXTRA_ACTION, action).putExtra(EXTRA_INDEX, index)
+
+        fun tap(context: Context, deviceId: String, id: String) = base(context, ACTION_TAP, deviceId, id)
 
         fun reply(context: Context, deviceId: String, id: String, replyId: String) =
             base(context, ACTION_REPLY, deviceId, id).putExtra(EXTRA_REPLY_ID, replyId)
